@@ -1,0 +1,12 @@
+{
+  "jiaobei_pair_80mm.stl": "05b00969d0ca67bb7068f8728e5cc98bdd89f46e791328b3ecc8fa0b984f08e8",
+  "jiaobei_single_80mm.stl": "486fe736fdd0c001606d350d3435d1b07e69cc71dcaf97ff8f87057766dcfa07",
+  "tray_210x210x35mm.stl": "1c32378e85b96b0249f2e76fe7aefd5537a2efb1b9c3d0580436e5373f83a055",
+  "tray_editable.step": "efc7d8e74ddb3128e36b7b0d4eef8bdab3cee17a8a4aeb1ff1eb03198ded2a08",
+  "PRINT_README.txt": "fd13ad4857ce155692660a92fc7002463ce40ecac359c4ed6e4449afbebb2d79",
+  "mesh_validation.json": "65ebee94fafff290d12bf997d59eb911070e10ee8e30392dfda98be8cb9c3f56",
+  "generate_models.py": "c2cd8757e6f21da16bd9e9e54f55c261b1edbfd5246cbc4f88376f00c48d784a",
+  "render_preview_blender.py": "011ad29091cbd565b7c72c921c1d4ee90227480c45bc4a828e6420eebc2f5296",
+  "preview.png": "b9e23394cfe291f2da9d32e6d35f532a0d00f217eeff063d3483e91df8ed07c6",
+  "model_render.png": "ccf8728f29ee88a05764a58cdd60685fa83ef7ae6fe4bd474de69aa498253549"
+}

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jiaobei · An Unspoken Question</title>
+<style>
+/* Visual theme and responsive layout. Edit :root for theme colors. */
+:root{color-scheme:dark;--ink:#121310;--paper:#e8ddc8;--gold:#b69a61;--muted:#a79f8d;--red:#b95543}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+button:disabled{opacity:.4;cursor:default}
+.serif{font-family:Georgia,"Times New Roman",serif}
+
+#app{position:relative;width:100%;height:100svh;min-height:740px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 43%,#22251d 0%,#171a15 33%,#10120f 76%)}
+
+#art{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+#grain{position:absolute;inset:0;pointer-events:none;z-index:5;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='.6' d='M0 0h160v160H0z'/%3E%3C/svg%3E")}
+
+header{display:flex;align-items:center;justify-content:space-between;padding:28px 40px;position:relative;z-index:10}
+.identity{display:flex;gap:15px;align-items:center}
+.seal{border:1px solid #ad5140;color:#cf715b;width:41px;height:47px;display:grid;place-items:center;font-size:25px;transform:rotate(-3deg);box-shadow:inset 0 0 0 3px #121310,inset 0 0 0 4px #753d30}
+.brand{font-size:20px;letter-spacing:.24em}
+.brand-en{font-size:9px;letter-spacing:.25em;margin-top:7px;color:#b4a98f}
+.utilities{display:flex;gap:9px}
+.utility{display:flex;align-items:center;gap:7px;background:transparent;border:1px solid #b69a612b;padding:10px 12px;font-size:11px;color:#b7b09f;transition:.25s}
+.utility:hover{border-color:#b69a6180;background:#b69a610a}
+.utility svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4}
+
+.left-note{position:absolute;top:30%;left:43px;writing-mode:vertical-rl;letter-spacing:.2em;font-size:12px;color:#bdb49b;line-height:2.3}
+.left-note small{font-size:9px;letter-spacing:.25em;color:#807e6b;margin-right:12px}
+.right-note{position:absolute;right:44px;top:35%;text-align:right}
+.state-count{font-family:Georgia,serif;font-style:italic;color:#bfaa7d;font-size:32px}
+.state-count span{font-size:13px;color:#7d7f6e;font-style:normal}
+.state-mini{font-size:10px;letter-spacing:.23em;color:#a29d8c;margin-top:12px}
+.vertical-rule{height:65px;width:1px;background:linear-gradient(#b69a6155,transparent);margin:18px 2px 0 auto}
+
+.center-top{position:absolute;top:115px;width:100%;text-align:center;font-size:9px;letter-spacing:.34em;color:#8e917e;pointer-events:none}
+.center-top::before,.center-top::after{content:"";display:inline-block;width:34px;height:1px;vertical-align:middle;background:#b69a613b;margin:0 16px}
+
+.copy{position:absolute;left:20%;right:20%;bottom:195px;text-align:center;pointer-events:none;transition:opacity .3s,transform .3s}
+.copy.changing{opacity:0;transform:translateY(6px)}
+#eyebrow{font-size:10px;letter-spacing:.3em;color:#b6a77f;margin-bottom:14px}
+#scene-title{font-weight:400;font-size:clamp(26px,3vw,38px);letter-spacing:.035em;margin:0 0 14px 0;line-height:1.5}
+#scene-description{font-size:12px;color:#b3b09e;letter-spacing:.025em;line-height:1.9;margin:0}
+.variant-wrap{height:28px;margin-top:12px;pointer-events:auto}
+#variant-button{font-size:10px;letter-spacing:.15em;color:#bbac88;background:none;border:0;border-bottom:1px solid #b69a6140;padding:5px 3px}
+#variant-button:hover{color:#e8ddc8}
+#variant-button[hidden]{display:none}
+
+.controls{position:absolute;bottom:66px;left:50%;transform:translateX(-50%);display:flex;background:#11150fd9;border:1px solid #b69a6142;padding:6px;z-index:10;box-shadow:0 12px 45px #0003}
+.controls::before,.controls::after{content:"";position:absolute;width:5px;height:5px;border:1px solid #b69a6180;top:-3px;background:#171a15}
+.controls::before{left:-3px}
+.controls::after{right:-3px}
+.state-button{position:relative;width:134px;min-height:65px;border:0;background:none;display:flex;align-items:center;justify-content:center;gap:12px;color:#969b87;transition:background .3s,color .3s}
+.state-button+.state-button::before{content:"";position:absolute;height:25px;left:0;width:1px;background:#b69a6125}
+.state-button:hover{background:#b69a610b;color:#ddd2b8}
+.state-button.active{background:#b69a6113;color:#eddfbc}
+.state-button.active::after{content:"";position:absolute;bottom:0;left:37%;right:37%;height:1px;background:#bb9957}
+.state-button svg{width:27px;height:27px;flex-shrink:0;stroke-width:1;stroke:currentColor;fill:none}
+.button-name{font-family:Georgia,serif;font-size:13px;letter-spacing:.025em}
+.button-en{display:block;font-size:8px;letter-spacing:.13em;margin-top:6px;color:#8e947e}
+
+footer{position:absolute;bottom:22px;left:40px;right:40px;display:flex;justify-content:space-between;align-items:center;color:#8d927e;font-size:9px;letter-spacing:.13em}
+.keys{display:flex;gap:15px;align-items:center}
+kbd{font-family:inherit;font-size:9px;color:#c0b99f;border:1px solid #aaa27b33;padding:2px 5px;margin-right:5px}
+.footer-right{text-align:right}
+.footer-mark{color:#bfaa7b;margin-right:8px}
+
+.fade-ui{transition:opacity .4s,visibility .4s}
+.projection .fade-ui{opacity:0;visibility:hidden;pointer-events:none}
+.projection .copy{bottom:10%}
+.exit-projection{position:absolute;top:20px;right:22px;z-index:20;opacity:0;pointer-events:none;background:#141810dd;border:1px solid #b69a6155;color:#d4c5a3;padding:10px;font-size:11px}
+.projection .exit-projection{pointer-events:auto}
+.projection .exit-projection:hover,.projection .exit-projection:focus-visible{opacity:1}
+.projection #app:hover .exit-projection{opacity:1}
+
+.dialog-backdrop{position:absolute;inset:0;z-index:40;background:#080b08c9;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px);padding:22px}
+.dialog-backdrop[hidden]{display:none}
+.dialog{background:#191d16;border:1px solid #b69a6150;max-width:510px;max-height:85%;overflow:auto;padding:36px;box-shadow:0 30px 100px #0008}
+.dialog-head{display:flex;justify-content:space-between;align-items:center}
+.dialog h2{font-weight:400;font-size:28px;letter-spacing:.16em;margin:0}
+.close{background:none;border:0;color:#c0b293;font-size:25px;padding:4px 8px}
+.dialog p{font-size:13px;line-height:2.05;color:#c4c2af}
+.dialog .small{color:#a7aa96;font-size:11px;border-top:1px solid #b69a612e;padding-top:16px}
+.dialog .chapter{color:#bba477;font-size:10px;letter-spacing:.2em;margin-top:26px}
+.toast{position:absolute;top:95px;left:50%;transform:translateX(-50%);padding:10px 16px;border:1px solid #b69a6144;background:#161d15;z-index:50;font-size:11px;max-width:90%;text-align:center}
+.toast[hidden]{display:none}
+
+@media(max-width:760px){#app{min-height:700px}
+header{padding:22px}
+.brand{font-size:17px}
+.brand-en{font-size:8px}
+.utility{padding:9px}
+.utility .label{display:none}
+.left-note,.right-note{display:none}
+.center-top{top:112px;font-size:8px;letter-spacing:.2em}
+.copy{left:8%;right:8%;bottom:190px}
+#scene-title{font-size:27px}
+#scene-description{font-size:11px;letter-spacing:.04em}
+.controls{bottom:67px;width:calc(100% - 36px);max-width:502px}
+.state-button{width:25%;min-height:77px;gap:7px}
+.state-button{flex-direction:column;gap:6px}
+.state-button svg{width:19px;height:19px}
+.button-name{font-size:11px;letter-spacing:0}
+.button-en{font-size:6px;letter-spacing:.06em;margin-top:4px}
+footer{left:20px;right:20px;bottom:23px}
+.keys{gap:8px;font-size:8px}
+.footer-right{font-size:8px;max-width:110px;line-height:1.6}
+.desktop-key{display:none}
+.dialog{padding:25px}
+.projection .copy{bottom:9%}
+}
+
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}
+.copy,.fade-ui{transition:none}
+}
+
+
+</style>
+</head>
+<body>
+<main id="app">
+<canvas id="art" aria-hidden="true"></canvas><div id="grain"></div>
+<header class="fade-ui"><div class="identity"><div class="seal" aria-hidden="true"><svg width="28" height="32" viewBox="0 0 30 34" fill="none" stroke="currentColor"><path d="M5 9Q15 4 25 9Q15 17 5 9ZM5 23Q15 18 25 23Q15 31 5 23Z"/></svg></div><div><div class="brand serif">JIAOBEI</div><div class="brand-en">AN UNSPOKEN QUESTION</div></div></div><div class="utilities">
+<button class="utility" id="sound" aria-label="Enable ambient sound" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M3 8h3l4-4v12l-4-4H3zM13 7q4 3 0 6M15 4q7 6 0 12"/></svg><span class="label" id="sound-label">Sound off</span></button>
+<button class="utility" id="projection" aria-label="Toggle projection view"><svg viewBox="0 0 20 20"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg><span class="label">Projection</span></button>
+<button class="utility" id="about" aria-label="About this work"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 9v5M10 5v1.5"/></svg></button></div></header>
+<div class="center-top fade-ui">A QUESTION HELD BETWEEN TWO FORMS</div>
+<div class="left-note fade-ui serif">ASK · RELEASE · RECEIVE<small>A MOMENT OF UNCERTAINTY</small></div>
+<div class="right-note fade-ui"><div class="state-count"><i id="count">00</i> <span>/ 03</span></div><div class="state-mini" id="state-mini">AWAITING</div><div class="vertical-rule"></div></div>
+<section class="copy" id="copy" aria-live="polite"><div id="eyebrow">AWAITING</div><h1 id="scene-title" class="serif">Hold a question in your mind.</h1><p id="scene-description">You do not have to say it aloud. Leave a little space for a response.</p><div class="variant-wrap"><button id="variant-button" hidden>Another image ↻</button></div></section>
+<nav class="controls fade-ui" aria-label="Preview a response">
+<button class="state-button active" data-state="idle" aria-pressed="true"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="10" stroke-dasharray="1 4"/><circle cx="15" cy="15" r="3"/></svg><span><span class="button-name">Awaiting</span><span class="button-en">SPACE</span></span></button>
+<button class="state-button" data-state="yes" aria-pressed="false"><svg viewBox="0 0 30 30"><path d="M4 8Q16 3 26 8Q15 11 4 8Z" fill="currentColor"/><path d="M4 21Q16 14 26 21Q16 27 4 21Z"/></svg><span><span class="button-name">Affirmation</span><span class="button-en">SHENGJIAO · 1</span></span></button>
+<button class="state-button" data-state="no" aria-pressed="false"><svg viewBox="0 0 30 30"><path d="M4 9Q16 2 26 9Q16 15 4 9ZM4 22Q16 15 26 22Q16 28 4 22Z"/></svg><span><span class="button-name">Refusal</span><span class="button-en">YINJIAO · 2</span></span></button>
+<button class="state-button" data-state="open" aria-pressed="false"><svg viewBox="0 0 30 30"><path d="M4 8Q16 3 26 8Q15 11 4 8ZM4 21Q16 16 26 21Q15 24 4 21Z" fill="currentColor"/></svg><span><span class="button-name">Unresolved</span><span class="button-en">XIAOJIAO · 3</span></span></button>
+</nav>
+<footer class="fade-ui"><div class="keys"><span><kbd>1–3</kbd>Responses</span><span><kbd>Space</kbd>Reset</span><span class="desktop-key"><kbd>F</kbd>Fullscreen</span><span class="desktop-key"><kbd>H</kbd>Projection</span></div><div class="footer-right"><span class="footer-mark">◦</span>A form appears. Meaning follows.</div></footer>
+<button class="exit-projection" id="exit-projection">Show controls · H</button>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="dialog-backdrop" id="about-dialog" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="about-title" tabindex="-1"><div class="dialog-head"><h2 class="serif" id="about-title">Jiaobei</h2><button class="close" id="close-about" aria-label="Close">×</button></div><div class="chapter">AN UNSPOKEN QUESTION</div><p>Hold a yes-or-no question in your mind. As you encounter affirmation, refusal, or an unresolved response, notice the first thought that arises.</p><p>This work draws on the paired forms, flat and rounded faces, and question-and-response structure of jiaobei divination. Physical outcomes become moving lines, drifting clouds, and changing images.</p><p>Shengjiao: one flat face and one rounded face upward. Yinjiao: two rounded faces upward. Xiaojiao: two flat faces upward. The three branches are presented here as affirmation, refusal, and an unresolved response.</p><p>The eight images within the unresolved branch draw on natural imagery associated with the Eight Trigrams: heaven, earth, thunder, wind, water, fire, mountain, and lake. Their mapping to the outcomes is an artistic interpretation, not a traditional jiaobei reading method.</p><p class="small">Visual preview: choose a response using the controls or keyboard. Camera recognition is not connected yet.<br>Keys: 1 Affirmation · 2 Refusal · 3 Unresolved · Space Reset · ← → Navigate · H Projection · F Fullscreen · Esc Close or return.</p></section></div>
+</main>
+<script>
+/** Edit the English copy here. Keep scene keys and element order unchanged. */
+window.JIAOBEI_CONFIG = {
+  "scenes": {
+    "idle": {
+      "cn": "AWAITING",
+      "en": "AWAITING",
+      "title": "Hold a question in your mind.",
+      "text": "You do not have to say it aloud. Leave a little space for a response.",
+      "index": "00"
+    },
+    "yes": {
+      "cn": "SHENGJIAO",
+      "en": "AFFIRMATION",
+      "title": "A path begins to open.",
+      "text": "When the answer is yes, what comes to mind first?",
+      "index": "01"
+    },
+    "no": {
+      "cn": "YINJIAO",
+      "en": "REFUSAL",
+      "title": "Stay here for a moment.",
+      "text": "Notice your first response to an answer of no.",
+      "index": "02"
+    },
+    "open": {
+      "cn": "XIAOJIAO",
+      "en": "UNRESOLVED",
+      "title": "Some answers remain open.",
+      "text": "Consider the same question from another angle.",
+      "index": "03"
+    }
+  },
+  "elements": [
+    {
+      "name": "Heaven",
+      "en": "HEAVEN"
+    },
+    {
+      "name": "Earth",
+      "en": "EARTH"
+    },
+    {
+      "name": "Thunder",
+      "en": "THUNDER"
+    },
+    {
+      "name": "Wind",
+      "en": "WIND"
+    },
+    {
+      "name": "Water",
+      "en": "WATER"
+    },
+    {
+      "name": "Fire",
+      "en": "FIRE"
+    },
+    {
+      "name": "Mountain",
+      "en": "MOUNTAIN"
+    },
+    {
+      "name": "Lake",
+      "en": "LAKE"
+    }
+  ]
+};
+
+/**
+ * JIAOBEI — animation and interaction engine.
+ * No external dependencies. All artwork is drawn procedurally with Canvas 2D.
+ * Future recognition entry point: window.oracle.setResult('yes'|'no'|'open'|'idle').
+ * Camera recognition is NOT included or simulated in this project.
+ */
+(()=>{'use strict';
+const $=id=>document.getElementById(id),canvas=$('art'),ctx=canvas.getContext('2d'),app=$('app');
+const { scenes, elements } = window.JIAOBEI_CONFIG;
+let state='idle',variant=6,w=0,h=0,r=0,cx=0,cy=0,now=0,start=0,last=0,transition=1,copyTimer,toastTimer,projection=false,audio=null,audioOn=false,previousFocus=null;
+let pausedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rand=n=>{let x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)},lerp=(a,b,t)=>a+(b-a)*t;
+const particles=Array.from({length:100},(_,i)=>({x:rand(i+1),y:rand(i+202),s:.4+rand(i+409)*1.2,phase:rand(i+909)*6.28}));
+const color=(rgb,a)=>`rgba(${rgb},${Math.max(0,Math.min(1,a))})`;
+function size(){w=app.clientWidth;h=app.clientHeight;const d=Math.min(devicePixelRatio||1,1.8);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);cx=w/2;cy=h*.405;r=Math.min(w*.315,h*.265,285);if(w<760){r=Math.min(w*.40,h*.235);cy=h*.385;}}
+new ResizeObserver(size).observe(app);size();
+function line(points,stroke,width=1){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}
+function ring(t){ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.sin(t*.05)*.025);[1,1.035,1.16].forEach((k,i)=>{ctx.beginPath();ctx.arc(0,0,r*k,0,Math.PI*2);ctx.strokeStyle=color('182,154,97',i===1?.24:.16);ctx.lineWidth=i===1?.65:1;ctx.stroke()});
+for(let i=0;i<64;i++){let a=i*Math.PI/32;const major=i%8===0;line([[Math.cos(a)*r*1.07,Math.sin(a)*r*1.07],[Math.cos(a)*r*(major?1.115:1.085),Math.sin(a)*r*(major?1.115:1.085)]],color('182,154,97',major?.30:.12),.7)}
+for(let i=0;i<16;i++){let a=i*Math.PI/8;ctx.beginPath();ctx.arc(Math.cos(a)*r*1.16,Math.sin(a)*r*1.16,i%4===0?2.2:1.2,0,6.283);ctx.fillStyle=color('182,154,97',i%4===0?.5:.24);ctx.fill()}
+ctx.setLineDash([2,7]);ctx.beginPath();ctx.arc(0,0,r*.86,0,6.283);ctx.strokeStyle=color('182,154,97',.06);ctx.stroke();ctx.setLineDash([]);ctx.restore()}
+function cloud(x,y,s,alpha,flip,t){ctx.save();ctx.translate(x,y);ctx.scale(s*(flip?-1:1),s);ctx.strokeStyle=color('182,154,97',alpha);ctx.lineWidth=.8/Math.max(s,.1);for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(-75-k*10,22+k*8);ctx.bezierCurveTo(-30,25+k*8,-57,-10-k*5,-18,-7-k*8);ctx.bezierCurveTo(-25,-45-k*7,35,-57-k*3,38,-18-k*4);ctx.bezierCurveTo(66,-23-k*4,87,0,67,13+k*5);ctx.bezierCurveTo(42,32+k*9,11,8+k*4,21,-5);ctx.bezierCurveTo(28,-15,41,-7,35,1);ctx.stroke()}ctx.restore()}
+function atmosphere(t){particles.forEach((p,i)=>{let xx=(p.x*w+Math.sin(t*.055+p.phase)*18),yy=(p.y*h-t*(1+p.s)*1.5)%h;if(yy<0)yy+=h;let a=(.10+.13*(.5+.5*Math.sin(t*.6+p.phase)));ctx.fillStyle=color('211,190,139',a);ctx.beginPath();ctx.arc(xx,yy,p.s*.65,0,6.283);ctx.fill()});
+for(let i=0;i<6;i++){let a=i*Math.PI/3+t*.008;let rr=r*(.9+.11*Math.sin(t*.12+i));cloud(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*.65,r/240*(.55+rand(i+29)*.5),state==='open'?.17:.11,i%2===0,t)}
+const grad=ctx.createRadialGradient(cx,cy,0,cx,cy,r*1.6);grad.addColorStop(0,color(state==='no'?'100,77,48':'139,107,58',state==='yes'?.08:.04));grad.addColorStop(1,'transparent');ctx.fillStyle=grad;ctx.fillRect(0,0,w,h)}
+function moon(x,y,length,height,angle,light,alpha,t){ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(length/190,height/95);const p=new Path2D();p.moveTo(-95,-9);p.bezierCurveTo(-59,-27,44,-31,95,-9);p.bezierCurveTo(69,67,-48,76,-95,-9);p.closePath();
+ctx.shadowColor=light?'#b9a57433':'#bc4e3930';ctx.shadowBlur=24;let g=ctx.createLinearGradient(-65,-30,60,75);if(light){g.addColorStop(0,color('229,216,181',alpha*.85));g.addColorStop(.45,color('182,163,118',alpha*.66));g.addColorStop(1,color('95,91,66',alpha*.15))}else{g.addColorStop(0,color('201,102,72',alpha));g.addColorStop(.45,color('176,73,47',alpha*.94));g.addColorStop(1,color('91,48,32',alpha*.64))}ctx.fillStyle=g;ctx.fill(p);ctx.shadowBlur=0;ctx.strokeStyle=color(light?'226,206,157':'210,123,88',alpha*.8);ctx.lineWidth=.75;ctx.stroke(p);
+ctx.save();ctx.clip(p);for(let j=0;j<22;j++){let yy=j*4-18;ctx.beginPath();ctx.moveTo(-110,yy);ctx.bezierCurveTo(-30,yy+12+Math.sin(t*.2+j)*2,20,yy-12,110,yy+2);ctx.strokeStyle=color(light?'235,220,180':'230,143,96',alpha*(j%4===0?.12:.04));ctx.lineWidth=.6;ctx.stroke()}ctx.restore();ctx.restore()}
+function paired(t,age){let sx=r*.32,sy=r*.14,len=r*.73,ht=r*.36,a=-.38,b=2.75,opacity=.95;const breath=Math.sin(t*.5)*3;
+if(state==='yes'){sx=r*.39;sy=r*.12;a=-.3;b=2.84;opacity=.96}
+if(state==='no'){sx=r*.39;sy=r*.10;a=-.18;b=2.97;opacity=.86}
+if(state==='open'){sx=r*(.32+.08*Math.sin(t*.21));sy=r*.18;a=-.35+Math.sin(t*.16)*.2;b=2.8-Math.sin(t*.18)*.2;opacity=.83+.09*Math.sin(t*.7)}
+moon(cx-sx,cy-sy+breath,len,ht,a,state==='yes',opacity*transition,t);
+moon(cx+sx,cy+sy-breath,len,ht,b,false,opacity*transition,t+4);
+}
+function yesVisual(t,age){const reveal=Math.min(1,age/3);ctx.save();ctx.translate(cx,cy);for(let i=0;i<8;i++){ctx.beginPath();let shift=(i-3.5)*5;for(let j=0;j<=100*reveal;j++){let u=j/100,xx=(u-.5)*r*2.6,yy=Math.sin(u*5+t*.15)*r*.16+shift+Math.sin(u*9+t*.3)*3;j?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy)}ctx.strokeStyle=color('214,192,137',(.18-i*.012)*transition);ctx.lineWidth=i===0?1.3:.65;ctx.stroke()}for(let j=0;j<8;j++){let u=((t*.06+j/8)%1);ctx.beginPath();ctx.arc((u-.5)*r*2.6,Math.sin(u*5+t*.15)*r*.16,1.2,0,6.28);ctx.fillStyle=color('239,219,164',.45*transition);ctx.fill()}ctx.restore()}
+function noVisual(t,age){ctx.save();ctx.translate(cx,cy);for(let i=0;i<9;i++){let xx=(i-4)*5;ctx.beginPath();ctx.moveTo(xx,-r*.62);ctx.bezierCurveTo(xx+Math.sin(t*.3+i)*3,-r*.2,xx+Math.cos(t*.3+i)*3,r*.2,xx,r*.62);ctx.strokeStyle=color('182,154,97',(.14-Math.abs(i-4)*.02)*transition);ctx.lineWidth=.7;ctx.stroke()}
+for(let k=0;k<7;k++){ctx.beginPath();let yy=(k-3)*9;ctx.moveTo(-r*1.17,yy+Math.sin(t*.3+k)*5);ctx.bezierCurveTo(-r*.65,yy-r*.15,-r*.35,yy+r*.2,-14,yy);ctx.strokeStyle=color('182,154,97',.11*transition);ctx.stroke()}
+ctx.beginPath();ctx.ellipse(r*.65,r*.62,r*.3,r*.10,-.2,0,Math.PI*2);ctx.strokeStyle=color('182,154,97',.17*transition);ctx.stroke();ctx.restore()}
+function nature(t){ctx.save();ctx.translate(cx,cy);ctx.strokeStyle=color('192,174,127',.32*transition);ctx.lineWidth=.7;const R=r;
+if(variant===0){for(let i=0;i<8;i++){ctx.beginPath();ctx.ellipse(0,-R*.08+i*3,R*(.65+i*.06),R*(.35+i*.03),-.28,Math.PI*1.05,Math.PI*2.05);ctx.stroke()}for(let i=0;i<12;i++){let x=(rand(i+800)-.5)*R*1.5,y=(rand(i+600)-.5)*R*1.2;ctx.fillStyle=color('218,200,154',(.2+.1*Math.sin(t+i))*transition);ctx.fillRect(x,y,1.3,1.3)}}
+if(variant===1){for(let i=0;i<14;i++){let pts=[];for(let j=0;j<=80;j++){let x=(j/80-.5)*R*1.8,y=R*.25+i*3+Math.sin(j*.075+i*.16+t*.08)*R*.12;pts.push([x,y])}line(pts,color('182,154,97',(.07+i*.007)*transition),.7)}}
+if(variant===2){for(let k=0;k<4;k++){let pts=[];for(let j=0;j<9;j++)pts.push([Math.sin(j*1.9+k)*R*.12+(k-1.5)*R*.25,-R*.7+j*R*.17]);line(pts,color('207,187,139',(.08+.05*Math.sin(t*.65+k))*transition),.9)}}
+if(variant===3){for(let k=0;k<14;k++){let pts=[];for(let j=0;j<=70;j++){let u=j/70;pts.push([(u-.5)*R*2.2,Math.sin(u*5+t*.22+k*.2)*R*.20+(k-7)*5])}line(pts,color('182,154,97',.23*transition),.65)}}
+if(variant===4||variant===7){for(let k=0;k<11;k++){ctx.beginPath();let rr=R*(.20+k*.066);ctx.ellipse(0,R*.2,rr,rr*(variant===7?.35:.58),Math.sin(t*.15)*.08,0,Math.PI*2);ctx.strokeStyle=color('182,154,97',(.12+.04*Math.sin(t-k*.5))*transition);ctx.stroke()}if(variant===7){ctx.beginPath();ctx.arc(0,-R*.2,R*.17,0,6.28);ctx.strokeStyle=color('211,195,149',.2*transition);ctx.stroke()}}
+if(variant===5){for(let i=0;i<15;i++){let pts=[];for(let j=0;j<55;j++){let u=j/54;pts.push([Math.sin(u*4+t*.35+i*.18)*R*.12+(i-7)*R*.022*(1-u),R*.6-u*R*1.18])}line(pts,color(i%3?'183,119,74':'210,174,112',.17*transition),.75)}}
+if(variant===6){for(let i=0;i<9;i++){let pts=[];for(let j=0;j<85;j++){let u=j/84,x=(u-.5)*R*1.85,y=R*.45-Math.exp(-Math.pow((u-.47)*3.5,2))*R*.97+i*5+Math.sin(u*14+i*.13)*R*.06;pts.push([x,y])}line(pts,color('182,154,97',(.22-i*.016)*transition),.8)}}
+ctx.restore()}
+function veil(t){ctx.save();for(let i=0;i<5;i++){let x=cx+Math.sin(t*.12+i*2)*r*.55,y=cy+Math.cos(t*.15+i*1.4)*r*.4;let g=ctx.createRadialGradient(x,y,0,x,y,r*.65);g.addColorStop(0,color('19,24,17',.20));g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(cx-r*1.5,cy-r*1.5,r*3,r*3)}ctx.restore()}
+function frame(ms){if(!last)last=ms;const dt=Math.min((ms-last)/1000,.05);last=ms;now+=pausedMotion?dt*.14:dt;transition=Math.min(1,transition+dt*.65);ctx.clearRect(0,0,w,h);atmosphere(now);ring(now);if(state==='yes')yesVisual(now,now-start);if(state==='no')noVisual(now,now-start);if(state==='open')nature(now);paired(now,now-start);if(state==='open')veil(now);requestAnimationFrame(frame)}requestAnimationFrame(frame);
+function updateText(){const s=scenes[state];$('eyebrow').textContent=(state==='idle'?s.en:s.cn+' · '+s.en)+(state==='open'?' / '+elements[variant].name:'');$('scene-title').textContent=s.title;$('scene-description').textContent=s.text;$('count').textContent=s.index;$('state-mini').textContent=s.en;$('variant-button').hidden=state!=='open';$('variant-button').textContent=state==='open'?elements[variant].name+' · Another image ↻':'';}
+function setState(next){if(!scenes[next] || next===state)return;if(next==='open'&&state!=='open')variant=Math.floor(Math.random()*8);state=next;start=now;transition=.25;document.querySelectorAll('.state-button').forEach(b=>{const active=b.dataset.state===state;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});$('copy').classList.add('changing');clearTimeout(copyTimer);copyTimer=setTimeout(()=>{updateText();$('copy').classList.remove('changing')},180);retune();}
+document.querySelectorAll('[data-state]').forEach(b=>b.addEventListener('click',()=>setState(b.dataset.state)));
+$('variant-button').addEventListener('click',()=>{variant=(variant+1+Math.floor(Math.random()*7))%8;transition=.25;updateText()});
+function notify(text){$('toast').textContent=text;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3200)}
+function toggleProjection(){projection=!projection;document.body.classList.toggle('projection',projection);$('projection').setAttribute('aria-pressed',String(projection));if(projection)notify('Projection view · H to show controls · F for fullscreen');}
+$('projection').onclick=toggleProjection;$('exit-projection').onclick=()=>{if(projection)toggleProjection()};
+async function fullscreen(){try{if(!document.fullscreenElement){if(!app.requestFullscreen)throw Error();await app.requestFullscreen()}else await document.exitFullscreen()}catch{notify('Fullscreen is unavailable in this preview. Projection view still works.')}}
+function showAbout(){previousFocus=document.activeElement;$('about-dialog').hidden=false;$('close-about').focus()}
+function closeAbout(){$('about-dialog').hidden=true;previousFocus?.focus()}
+$('about').onclick=showAbout;$('close-about').onclick=closeAbout;$('about-dialog').onclick=e=>{if(e.target===$('about-dialog'))closeAbout()};
+document.addEventListener('keydown',e=>{if(!$('about-dialog').hidden){if(e.key==='Escape')closeAbout();if(e.key==='Tab'){e.preventDefault();$('close-about').focus()}return;}if(e.altKey||e.ctrlKey||e.metaKey)return;const key=e.key.toLowerCase();if(e.code==='Space'){if(e.target.closest('button'))return;e.preventDefault();setState('idle')}else if(key==='0')setState('idle');else if(key==='1')setState('yes');else if(key==='2')setState('no');else if(key==='3')setState('open');else if(key==='h')toggleProjection();else if(key==='f')fullscreen();else if(key==='Escape'&&projection)toggleProjection();else if(key==='arrowright'||key==='arrowleft'){e.preventDefault();let keys=['idle','yes','no','open'];setState(keys[(keys.indexOf(state)+(key==='arrowright'?1:3))%4])}});
+async function sound(){try{if(!audio){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error();const ac=new AC(),gain=ac.createGain();gain.gain.value=0;gain.connect(ac.destination);let oscillators=[110,164.81,220].map((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.value=[.40,.16,.08][i];o.connect(g);g.connect(gain);o.start();return o});audio={ac,gain,oscillators};}await audio.ac.resume();audioOn=!audioOn;audio.gain.gain.setTargetAtTime(audioOn?.075:0,audio.ac.currentTime,.8);$('sound-label').textContent=audioOn?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',String(audioOn));$('sound').setAttribute('aria-label',audioOn?'Disable ambient sound':'Enable ambient sound');retune()}catch{notify('Audio is unavailable in this browser. The visual experience is still active.')}}
+function retune(){if(!audio)return;const notes=state==='yes'?[110,165,220]:state==='no'?[98,147,196]:state==='open'?[103.83,155.56,207.65]:[110,164.81,220];audio.oscillators.forEach((o,i)=>o.frequency.setTargetAtTime(notes[i],audio.ac.currentTime,1.4))}
+$('sound').onclick=sound;
+// Future recognition adapter: call oracle.setResult('yes'|'no'|'open'|'idle').
+// This preview has no camera or model. Only the unresolved image variant is randomized.
+// Repeated identical results are ignored to prevent animation flicker.
+window.addEventListener('jiaobei:result', event => {
+  const result = typeof event.detail === 'string' ? event.detail : event.detail?.result;
+  setState(result);
+});
+window.oracle={setResult:setState,getState:()=>({state,variant:elements[variant].name}),nextVariant:()=>$('variant-button').click()};
+})();
+
+</script>
+</body>
+</html>

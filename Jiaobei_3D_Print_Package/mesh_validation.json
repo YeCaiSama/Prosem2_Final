@@ -1,0 +1,60 @@
+[
+  {
+    "file": "jiaobei_single_80mm.stl",
+    "units": "mm",
+    "dimensions_mm": [
+      80.0,
+      40.0,
+      20.0
+    ],
+    "minimum_z_mm": 0.0,
+    "triangles": 46366,
+    "connected_solids": 1,
+    "watertight_edges": true,
+    "consistent_winding": true,
+    "degenerate_triangles": 0,
+    "euler_characteristic": 2,
+    "solid_volumes_cm3": [
+      28.0484
+    ]
+  },
+  {
+    "file": "jiaobei_pair_80mm.stl",
+    "units": "mm",
+    "dimensions_mm": [
+      80.0,
+      90.0,
+      20.0
+    ],
+    "minimum_z_mm": 0.0,
+    "triangles": 92732,
+    "connected_solids": 2,
+    "watertight_edges": true,
+    "consistent_winding": true,
+    "degenerate_triangles": 0,
+    "euler_characteristic": 4,
+    "solid_volumes_cm3": [
+      28.0484,
+      28.0484
+    ]
+  },
+  {
+    "file": "tray_210x210x35mm.stl",
+    "units": "mm",
+    "dimensions_mm": [
+      210.0,
+      210.0,
+      35.0
+    ],
+    "minimum_z_mm": 0.0,
+    "triangles": 40668,
+    "connected_solids": 1,
+    "watertight_edges": true,
+    "consistent_winding": true,
+    "degenerate_triangles": 0,
+    "euler_characteristic": 2,
+    "solid_volumes_cm3": [
+      208.6968
+    ]
+  }
+]
