@@ -1,67 +1,8 @@
-/** Edit the English copy here. Keep scene keys and element order unchanged. */
-window.JIAOBEI_CONFIG = {
-  "scenes": {
-    "idle": {
-      "cn": "AWAITING",
-      "en": "AWAITING",
-      "title": "Hold a question in your mind.",
-      "text": "You do not have to say it aloud. Leave a little space for a response.",
-      "index": "00"
-    },
-    "yes": {
-      "cn": "SHENGJIAO",
-      "en": "AFFIRMATION",
-      "title": "A path begins to open.",
-      "text": "When the answer is yes, what comes to mind first?",
-      "index": "01"
-    },
-    "no": {
-      "cn": "YINJIAO",
-      "en": "REFUSAL",
-      "title": "Stay here for a moment.",
-      "text": "Notice your first response to an answer of no.",
-      "index": "02"
-    },
-    "open": {
-      "cn": "XIAOJIAO",
-      "en": "UNRESOLVED",
-      "title": "Some answers remain open.",
-      "text": "Consider the same question from another angle.",
-      "index": "03"
-    }
-  },
-  "elements": [
-    {
-      "name": "Heaven",
-      "en": "HEAVEN"
-    },
-    {
-      "name": "Earth",
-      "en": "EARTH"
-    },
-    {
-      "name": "Thunder",
-      "en": "THUNDER"
-    },
-    {
-      "name": "Wind",
-      "en": "WIND"
-    },
-    {
-      "name": "Water",
-      "en": "WATER"
-    },
-    {
-      "name": "Fire",
-      "en": "FIRE"
-    },
-    {
-      "name": "Mountain",
-      "en": "MOUNTAIN"
-    },
-    {
-      "name": "Lake",
-      "en": "LAKE"
-    }
-  ]
+window.JIAOBEI_CONFIG={
+  scenes:{
+    idle:{title:'HOLD THE QUESTION',cn:'等待 / WAITING',text:'Before the cast, the question is still yours alone.',faces:['hover','hover']},
+    yes:{title:'A CORRESPONDENCE APPEARS',cn:'圣筊 / SHÈNGJIǍO',text:'One flat face and one convex face. The model returns YES; you decide what the agreement can mean.',faces:['flat','convex']},
+    no:{title:'THE PATH IS REFUSED',cn:'阴筊 / YĪNJIǍO',text:'Two convex faces. The refusal may close a path—or reveal the limit built into the question.',faces:['convex','convex']},
+    open:{title:'THE QUESTION RETURNS',cn:'笑筊 / XIÀOJIǍO',text:'Two flat faces. Uncertainty is not empty: revise the question, then enter the cycle again.',faces:['flat','flat']}
+  }
 };

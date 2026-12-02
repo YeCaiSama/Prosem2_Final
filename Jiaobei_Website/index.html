@@ -3,36 +3,118 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jiaobei · An Unspoken Question</title>
+<title>External Response — A Machine Oracle</title>
 <link rel="stylesheet" href="css/styles.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
-<body>
-<main id="app">
-<canvas id="art" aria-hidden="true"></canvas><div id="grain"></div>
-<header class="fade-ui"><div class="identity"><div class="seal" aria-hidden="true"><svg width="28" height="32" viewBox="0 0 30 34" fill="none" stroke="currentColor"><path d="M5 9Q15 4 25 9Q15 17 5 9ZM5 23Q15 18 25 23Q15 31 5 23Z"/></svg></div><div><div class="brand serif">JIAOBEI</div><div class="brand-en">AN UNSPOKEN QUESTION</div></div></div><div class="utilities">
-<button class="utility" id="sound" aria-label="Enable ambient sound" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M3 8h3l4-4v12l-4-4H3zM13 7q4 3 0 6M15 4q7 6 0 12"/></svg><span class="label" id="sound-label">Sound off</span></button>
-<button class="utility" id="camera" aria-label="Start camera recognition" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M3 6.5h3l1.3-2h5.4l1.3 2h3v9H3z"/><circle cx="10" cy="11" r="3"/></svg><span class="label" id="camera-label">Camera off</span></button>
-<button class="utility" id="projection" aria-label="Toggle projection view"><svg viewBox="0 0 20 20"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg><span class="label">Projection</span></button>
-<button class="utility" id="about" aria-label="About this work"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 9v5M10 5v1.5"/></svg></button></div></header>
-<div class="center-top fade-ui">A QUESTION HELD BETWEEN TWO FORMS</div>
-<div class="left-note fade-ui serif">ASK · RELEASE · RECEIVE<small>A MOMENT OF UNCERTAINTY</small></div>
-<div class="right-note fade-ui"><div class="state-count"><i id="count">00</i> <span>/ 03</span></div><div class="state-mini" id="state-mini">AWAITING</div><div class="vertical-rule"></div></div>
-<section class="copy" id="copy" aria-live="polite"><div id="eyebrow">AWAITING</div><h1 id="scene-title" class="serif">Hold a question in your mind.</h1><p id="scene-description">You do not have to say it aloud. Leave a little space for a response.</p><div class="variant-wrap"><button id="variant-button" hidden>Another image ↻</button></div></section>
-<nav class="controls fade-ui" aria-label="Preview a response">
-<button class="state-button active" data-state="idle" aria-pressed="true"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="10" stroke-dasharray="1 4"/><circle cx="15" cy="15" r="3"/></svg><span><span class="button-name">Awaiting</span><span class="button-en">SPACE</span></span></button>
-<button class="state-button" data-state="yes" aria-pressed="false"><svg viewBox="0 0 30 30"><path d="M4 8Q16 3 26 8Q15 11 4 8Z" fill="currentColor"/><path d="M4 21Q16 14 26 21Q16 27 4 21Z"/></svg><span><span class="button-name">Affirmation</span><span class="button-en">SHENGJIAO · 1</span></span></button>
-<button class="state-button" data-state="no" aria-pressed="false"><svg viewBox="0 0 30 30"><path d="M4 9Q16 2 26 9Q16 15 4 9ZM4 22Q16 15 26 22Q16 28 4 22Z"/></svg><span><span class="button-name">Refusal</span><span class="button-en">YINJIAO · 2</span></span></button>
-<button class="state-button" data-state="open" aria-pressed="false"><svg viewBox="0 0 30 30"><path d="M4 8Q16 3 26 8Q15 11 4 8ZM4 21Q16 16 26 21Q15 24 4 21Z" fill="currentColor"/></svg><span><span class="button-name">Unresolved</span><span class="button-en">XIAOJIAO · 3</span></span></button>
-</nav>
-<footer class="fade-ui"><div class="keys"><span><kbd>1–3</kbd>Responses</span><span><kbd>Space</kbd>Reset</span><span class="desktop-key"><kbd>F</kbd>Fullscreen</span><span class="desktop-key"><kbd>H</kbd>Projection</span></div><div class="footer-right"><span class="footer-mark">◦</span>A form appears. Meaning follows.</div></footer>
-<button class="exit-projection" id="exit-projection">Show controls · H</button>
-<div class="toast" id="toast" role="status" hidden></div>
-<div class="dialog-backdrop" id="about-dialog" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="about-title" tabindex="-1"><div class="dialog-head"><h2 class="serif" id="about-title">Jiaobei</h2><button class="close" id="close-about" aria-label="Close">×</button></div><div class="chapter">AN UNSPOKEN QUESTION</div><p>Hold a yes-or-no question in your mind. As you encounter affirmation, refusal, or an unresolved response, notice the first thought that arises.</p><p>This work draws on the paired forms, flat and rounded faces, and question-and-response structure of jiaobei divination. Physical outcomes become moving lines, drifting clouds, and changing images.</p><p>Shengjiao: one flat face and one rounded face upward. Yinjiao: two rounded faces upward. Xiaojiao: two flat faces upward. The three branches are presented here as affirmation, refusal, and an unresolved response.</p><p>The eight images within the unresolved branch draw on natural imagery associated with the Eight Trigrams: heaven, earth, thunder, wind, water, fire, mountain, and lake. Their mapping to the outcomes is an artistic interpretation, not a traditional jiaobei reading method.</p><p class="small">Choose a response manually, or use Camera to recognize the trained jiaobei classes. Camera access requires Live Server or another localhost/HTTPS server.<br>Keys: 1 Affirmation · 2 Refusal · 3 Unresolved · Space Reset · ← → Navigate · H Projection · F Fullscreen · Esc Close or return.</p></section></div>
+<body data-phase="opening" data-state="idle">
+<header class="site-header">
+  <a class="wordmark" href="#opening"><span>EXTERNAL RESPONSE</span><small>A MACHINE ORACLE / 2026</small></a>
+  <div class="header-actions">
+    <span class="live-state"><i></i><span id="header-state">WAITING</span></span>
+    <button id="camera" aria-label="Start camera recognition" aria-pressed="false"><span id="camera-label">START CAMERA</span></button>
+    <button id="about" aria-label="Open project note">PROJECT NOTE</button>
+  </div>
+</header>
+
+<div class="world" aria-hidden="true">
+  <canvas id="three-scene"></canvas>
+  <div class="model-loader" id="model-loader">LOADING PHYSICAL MODEL <span></span></div>
+  <div class="scan-line"></div>
+</div>
+
+<main id="scroll-story">
+  <section class="chapter opening" id="opening" data-chapter="opening">
+    <div class="chapter-copy hero-copy">
+      <p class="eyebrow">A QUESTION LEAVES THE BODY</p>
+      <h1>CASTING<br>THE <em>CLASSIFIER</em></h1>
+      <p class="dek">Two hand-painted moon blocks move from a physical ritual into a machine vision system. The cast becomes an image. The image becomes a class. The class returns as an answer.</p>
+    </div>
+    <div class="scroll-mark"><span>SCROLL TO CAST</span><i></i></div>
+  </section>
+
+  <section class="chapter physical" id="physical" data-chapter="physical">
+    <div class="photo-wheel" aria-label="Photographs of the physical jiaobei casts">
+      <figure class="photo-card card-a"><img src="assets/cast-convex.jpg" alt="Two painted jiaobei resting on their convex faces"><figcaption>01 / TWO CONVEX FACES</figcaption></figure>
+      <figure class="photo-card card-b"><img src="assets/cast-mixed.jpg" alt="One flat and one convex painted jiaobei"><figcaption>02 / ONE FLAT, ONE CONVEX</figcaption></figure>
+      <figure class="photo-card card-c"><img src="assets/cast-flat.jpg" alt="Two painted jiaobei resting on their flat faces"><figcaption>03 / TWO FLAT FACES</figcaption></figure>
+    </div>
+    <div class="chapter-copy side-copy">
+      <p class="eyebrow">PHYSICAL WORLD / 實體</p>
+      <h2>First, the objects fall.</h2>
+      <p>The printed layers, hand-drawn lines, paint stains and gravity belong to a specific cast. A human sees two objects and begins to read a relation.</p>
+      <dl><div><dt>天 <small>HEAVEN</small></dt><dd>CONVEX / UNBROKEN</dd></div><div><dt>地 <small>EARTH</small></dt><dd>FLAT / BROKEN</dd></div><div><dt>人 <small>HUMAN</small></dt><dd>INTERPRETER / MEANING</dd></div></dl>
+    </div>
+  </section>
+
+  <section class="chapter threshold" id="threshold" data-chapter="threshold">
+    <div class="threshold-copy">
+      <p>THE OBJECT IS PHOTOGRAPHED.</p>
+      <p>THE IMAGE IS LABELED.</p>
+      <p>THE LABEL TRAINS A MODEL.</p>
+      <h2>Where does the oracle end<br>and the classifier begin?</h2>
+    </div>
+  </section>
+
+  <section class="chapter machine" id="machine" data-chapter="machine">
+    <div class="camera-window" aria-hidden="true"><video id="camera-feed" playsinline muted></video><span>LIVE CAMERA / MACHINE INPUT</span></div>
+    <div class="chapter-copy machine-copy">
+      <p class="eyebrow">CYBER WORLD / 電子求神</p>
+      <h2>The model does not see a sign.<br>It calculates a likeness.</h2>
+      <p>Teachable Machine compares the live camera image with examples it has already been given. Probability becomes the new ritual threshold.</p>
+      <button class="camera-call" id="camera-call">BEGIN MACHINE DIVINATION</button>
+      <p class="camera-status" id="camera-status">CAMERA OFF · OPEN THIS PAGE WITH LIVE SERVER</p>
+    </div>
+    <div class="classifier-panel" aria-live="polite">
+      <div><span>LIVE CLASS</span><strong id="model-class">MODEL STANDBY</strong></div>
+      <div><span>CONFIDENCE</span><strong id="model-confidence">--%</strong></div>
+      <div class="confidence-track"><i id="confidence-fill"></i><b>82% THRESHOLD</b></div>
+    </div>
+  </section>
+
+  <section class="chapter result" id="result" data-chapter="result">
+    <div class="result-heading">
+      <p class="eyebrow">THE CLASS RETURNS AS AN ANSWER</p>
+      <h2 id="result-title">HOLD THE QUESTION</h2>
+      <span id="result-cn">等待 / WAITING</span>
+      <p id="result-text">Before the cast, the question is still yours alone.</p>
+    </div>
+    <div class="result-selector" aria-label="Preview classification outcomes">
+      <button data-state="yes"><span>01</span><b>SHÈNGJIǍO</b><small>圣筊 / YES</small></button>
+      <button data-state="no"><span>02</span><b>YĪNJIǍO</b><small>阴筊 / NO</small></button>
+      <button data-state="open"><span>03</span><b>XIÀOJIǍO</b><small>笑筊 / RE-ASK</small></button>
+    </div>
+  </section>
+
+  <section class="chapter return" id="return" data-chapter="return">
+    <div class="return-copy">
+      <p class="eyebrow">REINCARNATION AS FEEDBACK</p>
+      <h2>Object → Image → Data → Class → Answer → Question</h2>
+      <p>The object returns as a digital double. The ritual returns as a prediction. The unresolved response is not a failed output; it is an instruction to ask what the first question left out.</p>
+      <blockquote>When an answer comes from outside us,<br>who gives it meaning?</blockquote>
+      <a href="#opening">CAST AGAIN ↺</a>
+    </div>
+  </section>
 </main>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="dialog-backdrop" id="about-dialog" hidden>
+  <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="about-title">
+    <button id="close-about" class="close" aria-label="Close">×</button>
+    <p class="eyebrow">PROJECT NOTE</p>
+    <h2 id="about-title">External Response</h2>
+    <p class="lead">When a private question is given to an object, a ritual, or a classifier, where does its meaning appear?</p>
+    <p>The physical jiaobei are 3D printed, painted by hand, and marked with unbroken and broken lines. Their STL geometry is loaded directly into this page. In the cyber world, the same objects are multiplied into a low-poly image wheel and classified by a model trained on photographs of their possible positions.</p>
+    <p>The work treats machine classification as a new layer in the ritual—not a neutral answer, but another interpreter shaped by its training images, thresholds and errors.</p>
+    <p class="small-note">Camera recognition requires localhost or HTTPS. Keys: 0 Waiting · 1 Yes · 2 No · 3 Re-ask · F Fullscreen.</p>
+  </section>
+</div>
+
 <script src="js/config.js"></script>
 <script src="js/app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.7.4/dist/tf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.4/dist/teachablemachine-image.min.js"></script>
 <script src="js/recognition.js"></script>
+<script type="module" src="js/scene3d.js"></script>
 </body>
 </html>

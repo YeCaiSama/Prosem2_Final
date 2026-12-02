@@ -1,109 +1,19 @@
-/**
- * Teachable Machine camera adapter.
- *
- * Exact exported model labels are mapped to the four existing website states.
- * A short stability window prevents a single uncertain frame from changing the scene.
- */
+/** Native camera + Teachable Machine adapter. */
 (()=>{'use strict';
-const MODEL_URL='model/';
-const CONFIDENCE_THRESHOLD=.82;
-const STABLE_FRAMES=8;
-const LABEL_TO_STATE=Object.freeze({
-  'No (2TU)':'no',
-  'Unresolved (2PING)':'open',
-  'Yes (1TU 1PING)':'yes',
-  'Waiting':'idle'
-});
+const MODEL_URL='model/',CONFIDENCE_THRESHOLD=.82,STABLE_FRAMES=8;
+const LABEL_TO_STATE=Object.freeze({'No (2TU)':'no','Unresolved (2PING)':'open','Yes (1TU 1PING)':'yes','Waiting':'idle'});
+const cameraButton=document.getElementById('camera'),cameraLabel=document.getElementById('camera-label'),cameraStatus=document.getElementById('camera-status'),video=document.getElementById('camera-feed'),toast=document.getElementById('toast');
+const inputCanvas=document.createElement('canvas'),inputContext=inputCanvas.getContext('2d',{willReadFrequently:true});inputCanvas.width=inputCanvas.height=224;
+let model=null,stream=null,running=false,frameId=0,lastCandidate='',stableCount=0,toastTimer=0;
 
-const cameraButton=document.getElementById('camera');
-const cameraLabel=document.getElementById('camera-label');
-const toast=document.getElementById('toast');
-let model=null,webcam=null,running=false,frameId=0,lastCandidate='',stableCount=0,toastTimer=0;
-
-function message(text,duration=3600){
-  toast.textContent=text;
-  toast.hidden=false;
-  clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>{toast.hidden=true},duration);
-}
-
-function setButton(status){
-  cameraButton.classList.toggle('is-loading',status==='loading');
-  cameraButton.classList.toggle('is-error',status==='error');
-  cameraButton.disabled=status==='loading';
-  cameraButton.setAttribute('aria-pressed',String(status==='on'));
-  const labels={off:'Camera off',loading:'Loading…',on:'Camera on',error:'Camera error'};
-  cameraLabel.textContent=labels[status];
-  cameraButton.setAttribute('aria-label',status==='on'?'Stop camera recognition':'Start camera recognition');
-}
-
-async function loadModel(){
-  if(model)return;
-  if(!window.tmImage)throw new Error('The Teachable Machine library could not be loaded. Check the internet connection.');
-  model=await tmImage.load(MODEL_URL+'model.json',MODEL_URL+'metadata.json');
-  const labels=model.getClassLabels();
-  const missing=labels.filter(label=>!LABEL_TO_STATE[label]);
-  if(missing.length)throw new Error('Unmapped model label: '+missing.join(', '));
-}
-
-async function start(){
-  setButton('loading');
-  try{
-    await loadModel();
-    webcam=new tmImage.Webcam(224,224,true);
-    await webcam.setup({facingMode:'environment'});
-    await webcam.play();
-    running=true;
-    lastCandidate='';
-    stableCount=0;
-    setButton('on');
-    message('Camera recognition started · hold the jiaobei inside the frame');
-    frameId=requestAnimationFrame(predict);
-  }catch(error){
-    running=false;
-    setButton('error');
-    console.error('[Jiaobei recognition]',error);
-    const denied=error?.name==='NotAllowedError'||error?.name==='PermissionDeniedError';
-    message(denied?'Camera permission was denied. Allow camera access and try again.':error.message||'Camera recognition could not start.',6000);
-  }
-}
-
-function stop(){
-  running=false;
-  cancelAnimationFrame(frameId);
-  webcam?.stop();
-  webcam=null;
-  lastCandidate='';
-  stableCount=0;
-  setButton('off');
-  message('Camera recognition stopped');
-}
-
-async function predict(){
-  if(!running||!webcam)return;
-  webcam.update();
-  try{
-    const predictions=await model.predict(webcam.canvas);
-    const best=predictions.reduce((a,b)=>b.probability>a.probability?b:a);
-    const candidate=best.probability>=CONFIDENCE_THRESHOLD?best.className:'';
-    if(candidate&&candidate===lastCandidate)stableCount+=1;
-    else{lastCandidate=candidate;stableCount=candidate?1:0;}
-    if(stableCount===STABLE_FRAMES){
-      const state=LABEL_TO_STATE[candidate];
-      window.oracle?.setResult(state);
-      cameraButton.title=`${candidate} · ${Math.round(best.probability*100)}%`;
-    }
-  }catch(error){
-    console.error('[Jiaobei prediction]',error);
-    stop();
-    setButton('error');
-    message('Recognition stopped because prediction failed.',6000);
-    return;
-  }
-  frameId=requestAnimationFrame(predict);
-}
-
-cameraButton.addEventListener('click',()=>running?stop():start());
-window.addEventListener('pagehide',()=>webcam?.stop());
-window.jiaobeiRecognition={start,stop,getMapping:()=>({...LABEL_TO_STATE})};
+function message(text,duration=4200){toast.textContent=text;toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.hidden=true,duration)}
+function setButton(status,detail=''){cameraButton.classList.toggle('is-loading',status==='loading');cameraButton.classList.toggle('is-error',status==='error');cameraButton.disabled=status==='loading';cameraButton.setAttribute('aria-pressed',String(status==='on'));cameraLabel.textContent={off:'START CAMERA',loading:'CONNECTING…',on:'CAMERA ON',error:'RETRY CAMERA'}[status];cameraButton.setAttribute('aria-label',status==='on'?'Stop camera recognition':'Start camera recognition');cameraStatus.classList.toggle('error',status==='error');cameraStatus.textContent=detail||{off:'CAMERA OFF · OPEN THIS PAGE WITH LIVE SERVER',loading:'REQUESTING CAMERA PERMISSION…',on:'LIVE CAMERA CONNECTED · MODEL ACTIVE',error:'CAMERA COULD NOT START'}[status];window.dispatchEvent(new CustomEvent('jiaobei:camera-status',{detail:{status}}))}
+function withTimeout(promise,ms,label){return Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error(label)),ms))])}
+async function loadModel(){if(model)return model;if(!window.tmImage)throw new Error('Recognition library unavailable. Check the internet connection and reload.');model=await withTimeout(tmImage.load(MODEL_URL+'model.json',MODEL_URL+'metadata.json'),20000,'The recognition model took too long to load.');const missing=model.getClassLabels().filter(label=>!LABEL_TO_STATE[label]);if(missing.length)throw new Error('Unmapped model label: '+missing.join(', '));return model}
+async function connectCamera(){if(!window.isSecureContext)throw new Error('Camera access requires Live Server, localhost, or HTTPS.');if(!navigator.mediaDevices?.getUserMedia)throw new Error('This browser does not expose camera access. Open the Live Server page in Chrome or Safari.');stream=await withTimeout(navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}}),12000,'Camera permission did not complete. Check the camera icon in the address bar.');video.srcObject=stream;await withTimeout(video.play(),8000,'The camera connected but video playback did not start.')}
+async function start(){if(running)return;setButton('loading');try{message('Requesting camera permission…');await connectCamera();setButton('loading','CAMERA CONNECTED · LOADING RECOGNITION MODEL…');message('Camera connected · loading recognition model…');await loadModel();running=true;lastCandidate='';stableCount=0;setButton('on');message('Machine divination active · place both jiaobei inside the camera view');frameId=requestAnimationFrame(predict)}catch(error){releaseCamera();console.error('[Jiaobei recognition]',error);const denied=error?.name==='NotAllowedError'||error?.name==='PermissionDeniedError',busy=error?.name==='NotReadableError'||error?.name==='TrackStartError';const text=denied?'Camera permission was denied. Allow camera access for localhost in the address bar, then retry.':busy?'The camera is already in use. Close Camo, Zoom, or another camera app, then retry.':error.message||'Camera recognition could not start.';setButton('error',text.toUpperCase());message(text,7000)}}
+function releaseCamera(){stream?.getTracks().forEach(track=>track.stop());stream=null;video.pause();video.srcObject=null}
+function stop(){running=false;cancelAnimationFrame(frameId);releaseCamera();lastCandidate='';stableCount=0;setButton('off');window.dispatchEvent(new CustomEvent('jiaobei:prediction',{detail:{className:'MODEL STANDBY',probability:0,predictions:[]}}));message('Camera recognition stopped')}
+async function predict(){if(!running||!stream)return;try{inputContext.drawImage(video,0,0,224,224);const predictions=await model.predict(inputCanvas),best=predictions.reduce((a,b)=>b.probability>a.probability?b:a);window.dispatchEvent(new CustomEvent('jiaobei:prediction',{detail:{className:best.className,probability:best.probability,predictions}}));const candidate=best.probability>=CONFIDENCE_THRESHOLD?best.className:'';if(candidate&&candidate===lastCandidate)stableCount+=1;else{lastCandidate=candidate;stableCount=candidate?1:0}if(stableCount===STABLE_FRAMES){window.oracle?.setResult(LABEL_TO_STATE[candidate]);cameraButton.title=`${candidate} · ${Math.round(best.probability*100)}%`}}catch(error){console.error('[Jiaobei prediction]',error);stop();setButton('error');message('Prediction stopped. Select RETRY CAMERA.',6000);return}frameId=requestAnimationFrame(predict)}
+cameraButton.addEventListener('click',()=>running?stop():start());window.addEventListener('pagehide',releaseCamera);window.jiaobeiRecognition={start,stop,getMapping:()=>({...LABEL_TO_STATE})};setButton('off');
 })();
