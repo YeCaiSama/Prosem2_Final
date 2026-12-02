@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>External Response — A Machine Oracle</title>
+<title>The Question the Machine Never Heard</title>
 <link rel="stylesheet" href="css/styles.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body data-phase="opening" data-state="idle">
 <header class="site-header">
-  <a class="wordmark" href="#opening"><span>EXTERNAL RESPONSE</span><small>A MACHINE ORACLE / 2026</small></a>
+  <a class="wordmark" href="#opening"><span>THE UNHEARD QUESTION</span><small>Prosem2 Final, 2026</small></a>
   <div class="header-actions">
     <span class="live-state"><i></i><span id="header-state">WAITING</span></span>
-    <button id="camera" aria-label="Start camera recognition" aria-pressed="false"><span id="camera-label">START CAMERA</span></button>
-    <button id="about" aria-label="Open project note">PROJECT NOTE</button>
+    <span class="artist-name">YANCHANG HE</span>
+    <button id="camera" aria-label="Start camera recognition" aria-pressed="false" hidden><span id="camera-label">START CAMERA</span></button>
   </div>
 </header>
 
@@ -26,11 +26,11 @@
 <main id="scroll-story">
   <section class="chapter opening" id="opening" data-chapter="opening">
     <div class="chapter-copy hero-copy">
-      <p class="eyebrow">A QUESTION LEAVES THE BODY</p>
-      <h1>CASTING<br>THE <em>CLASSIFIER</em></h1>
-      <p class="dek">Two hand-painted moon blocks move from a physical ritual into a machine vision system. The cast becomes an image. The image becomes a class. The class returns as an answer.</p>
+      <p class="eyebrow">A PARTICIPATORY MACHINE DIVINATION</p>
+      <h1>THE QUESTION<br>THE MACHINE<br><em>NEVER HEARD</em></h1>
+      <p class="dek">Jiaobei, crescent-shaped divination blocks used in Chinese religious practice, move here from a physical ritual into machine vision.</p>
     </div>
-    <div class="scroll-mark"><span>SCROLL TO CAST</span><i></i></div>
+    <div class="scroll-mark"><span>SCROLL TO BEGIN</span><i></i></div>
   </section>
 
   <section class="chapter physical" id="physical" data-chapter="physical">
@@ -40,9 +40,11 @@
       <figure class="photo-card card-c"><img src="assets/cast-flat.jpg" alt="Two painted jiaobei resting on their flat faces"><figcaption>03 / TWO FLAT FACES</figcaption></figure>
     </div>
     <div class="chapter-copy side-copy">
-      <p class="eyebrow">PHYSICAL WORLD / 實體</p>
-      <h2>First, the objects fall.</h2>
-      <p>The printed layers, hand-drawn lines, paint stains and gravity belong to a specific cast. A human sees two objects and begins to read a relation.</p>
+      <p class="eyebrow">PHYSICAL WORLD</p>
+      <h2>Before data, there is a ritual.</h2>
+      <p>In Chinese folk-religious practice, a participant addresses a question to a deity and casts two jiaobei. One flat and one convex face conventionally indicates affirmation; two convex faces refusal; two flat faces laughter, ambiguity, or an invitation to ask again.<sup><a href="https://doi.org/10.1179/0737769X13Z.0000000005" target="_blank" rel="noreferrer">[1]</a></sup></p>
+      <p>The cast does not end uncertainty by itself. Its significance is processed through the participant’s situation, commitments, and next action.<sup><a href="https://doi.org/10.1111/1467-9655.00060" target="_blank" rel="noreferrer">[2]</a></sup></p>
+      <p class="artist-note">These 3D-printed blocks are my reinterpretation. Their convex and flat surfaces carry unbroken and broken lines, connecting the cast to <i>heaven, earth, and the human interpreter</i>. Rather than claiming traditional iconography, I want to create my own visual proposition.</p>
       <dl><div><dt>天 <small>HEAVEN</small></dt><dd>CONVEX / UNBROKEN</dd></div><div><dt>地 <small>EARTH</small></dt><dd>FLAT / BROKEN</dd></div><div><dt>人 <small>HUMAN</small></dt><dd>INTERPRETER / MEANING</dd></div></dl>
     </div>
   </section>
@@ -50,20 +52,25 @@
   <section class="chapter threshold" id="threshold" data-chapter="threshold">
     <div class="threshold-copy">
       <p>THE OBJECT IS PHOTOGRAPHED.</p>
-      <p>THE IMAGE IS LABELED.</p>
-      <p>THE LABEL TRAINS A MODEL.</p>
-      <h2>Where does the oracle end<br>and the classifier begin?</h2>
+      <p>A HUMAN LABELS THE IMAGE.</p>
+      <p>THE LABEL TRAINS THE MODEL.</p>
+      <h2>What do we ask an external system<br>to know for us?</h2>
     </div>
   </section>
 
   <section class="chapter machine" id="machine" data-chapter="machine">
     <div class="camera-window" aria-hidden="true"><video id="camera-feed" playsinline muted></video><span>LIVE CAMERA / MACHINE INPUT</span></div>
     <div class="chapter-copy machine-copy">
-      <p class="eyebrow">CYBER WORLD / 電子求神</p>
-      <h2>The model does not see a sign.<br>It calculates a likeness.</h2>
-      <p>Teachable Machine compares the live camera image with examples it has already been given. Probability becomes the new ritual threshold.</p>
+      <p class="eyebrow">CYBER WORLD</p>
+      <h2>The model never receives your question.</h2>
+      <ol class="camera-protocol">
+        <li><b>01</b><span>Ask one concise question silently.</span></li>
+        <li><b>02</b><span>Start the camera and throw both blocks.</span></li>
+        <li><b>03</b><span>Hold the cast still until confidence crosses 82%.</span></li>
+        <li><b>04</b><span>Read the classification.</span></li>
+      </ol>
       <button class="camera-call" id="camera-call">BEGIN MACHINE DIVINATION</button>
-      <p class="camera-status" id="camera-status">CAMERA OFF · OPEN THIS PAGE WITH LIVE SERVER</p>
+      <p class="camera-status" id="camera-status" hidden>CAMERA OFF</p>
     </div>
     <div class="classifier-panel" aria-live="polite">
       <div><span>LIVE CLASS</span><strong id="model-class">MODEL STANDBY</strong></div>
@@ -74,7 +81,7 @@
 
   <section class="chapter result" id="result" data-chapter="result">
     <div class="result-heading">
-      <p class="eyebrow">THE CLASS RETURNS AS AN ANSWER</p>
+      <p class="eyebrow">A PREDICTION BECOMES A SIGN WHEN YOU RELATE IT TO YOUR QUESTION</p>
       <h2 id="result-title">HOLD THE QUESTION</h2>
       <span id="result-cn">等待 / WAITING</span>
       <p id="result-text">Before the cast, the question is still yours alone.</p>
@@ -88,28 +95,18 @@
 
   <section class="chapter return" id="return" data-chapter="return">
     <div class="return-copy">
-      <p class="eyebrow">REINCARNATION AS FEEDBACK</p>
+      <p class="eyebrow">INTERPRETATION AS FEEDBACK</p>
       <h2>Object → Image → Data → Class → Answer → Question</h2>
-      <p>The object returns as a digital double. The ritual returns as a prediction. The unresolved response is not a failed output; it is an instruction to ask what the first question left out.</p>
-      <blockquote>When an answer comes from outside us,<br>who gives it meaning?</blockquote>
+      <p>The object returns as a digital double, and the ritual returns as a prediction. Yet neither block nor model knows the private question. Meaning emerges in the relation among a cultural convention, a designed system, and the person who decides how the response matters.</p>
+      <p>An unresolved response is therefore not a failed output. It returns responsibility to the participant: What did the first question assume? What did it leave unsaid? How might it be asked differently?</p>
+      <blockquote>Why does a generated response<br>feel personally addressed?</blockquote>
+      <p class="closing-question">Does meaning come from the system—or from the person who interprets it?</p>
       <a href="#opening">CAST AGAIN ↺</a>
     </div>
   </section>
 </main>
 
 <div class="toast" id="toast" role="status" hidden></div>
-<div class="dialog-backdrop" id="about-dialog" hidden>
-  <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="about-title">
-    <button id="close-about" class="close" aria-label="Close">×</button>
-    <p class="eyebrow">PROJECT NOTE</p>
-    <h2 id="about-title">External Response</h2>
-    <p class="lead">When a private question is given to an object, a ritual, or a classifier, where does its meaning appear?</p>
-    <p>The physical jiaobei are 3D printed, painted by hand, and marked with unbroken and broken lines. Their STL geometry is loaded directly into this page. In the cyber world, the same objects are multiplied into a low-poly image wheel and classified by a model trained on photographs of their possible positions.</p>
-    <p>The work treats machine classification as a new layer in the ritual—not a neutral answer, but another interpreter shaped by its training images, thresholds and errors.</p>
-    <p class="small-note">Camera recognition requires localhost or HTTPS. Keys: 0 Waiting · 1 Yes · 2 No · 3 Re-ask · F Fullscreen.</p>
-  </section>
-</div>
-
 <script src="js/config.js"></script>
 <script src="js/app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.7.4/dist/tf.min.js"></script>
